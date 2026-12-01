@@ -1,7 +1,7 @@
 {
   "serverInfo": {
     "name": "Gouda Studios Agent Tools",
-    "version": "1.0.0"
+    "version": "1.0.1"
   },
   "name": "Gouda Studios Agent Tools",
   "description": "Agent-payable data tools via Apify's hosted MCP server: SAM.gov, SEC EDGAR, USAspending, GLEIF, website contacts, App Store, Google Play, Chrome Web Store and Shopify reviews, ATS jobs, YouTube, Instagram, TikTok and Telegram data, Spotify play counts, Google Trends, USPTO trademark screening, merch marketplace counts and Adobe Stock keyword gaps.",
