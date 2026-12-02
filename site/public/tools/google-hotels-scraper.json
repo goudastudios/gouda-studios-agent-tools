@@ -1,0 +1,333 @@
+{
+  "slug": "google-hotels-scraper",
+  "name": "Google Hotels Scraper",
+  "title": "Google Hotels Scraper: Prices, Ratings, No API Key",
+  "actor": "gouda_studios/google-hotels-scraper",
+  "apify": "https://apify.com/gouda_studios/google-hotels-scraper",
+  "cat": "Travel data",
+  "uses": [
+    "Hotels and revenue managers tracking competitor rates for exact dates every day",
+    "Travel apps and booking tools showing live Google Hotels prices with ratings and amenities",
+    "Market researchers comparing nightly rates, star classes and review scores across cities",
+    "AI agents answering which hotels are available near a place for given dates, and at what price"
+  ],
+  "inputs": [
+    {
+      "name": "queries",
+      "type": "array",
+      "title": "Search queries",
+      "description": "What you would type into Google Hotels: a city, area, landmark or hotel name, e.g. \"hotels in Las Vegas\", \"Paris 8th arrondissement\", \"Bellagio Las Vegas\". One search per line.",
+      "default": null
+    },
+    {
+      "name": "checkIn",
+      "type": "string",
+      "title": "Check-in date",
+      "description": "Check-in date (YYYY-MM-DD). Defaults to 14 days from today.",
+      "default": null
+    },
+    {
+      "name": "checkOut",
+      "type": "string",
+      "title": "Check-out date",
+      "description": "Check-out date (YYYY-MM-DD). Defaults to one night after check-in.",
+      "default": null
+    },
+    {
+      "name": "adults",
+      "type": "integer",
+      "title": "Adults",
+      "description": "Number of adult guests.",
+      "default": 2
+    },
+    {
+      "name": "childrenAges",
+      "type": "array",
+      "title": "Children ages",
+      "description": "Optional ages of children, one per line (e.g. 5, 9). Leave empty for no children.",
+      "default": null
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "title": "Currency",
+      "description": "Three-letter currency code for prices, e.g. USD, EUR, GBP, JPY.",
+      "default": "USD"
+    },
+    {
+      "name": "maxResults",
+      "type": "integer",
+      "title": "Max results per query",
+      "description": "Maximum number of properties to return per query. Google shows about 20 per page; the actor pages automatically.",
+      "default": 20
+    },
+    {
+      "name": "includeVacationRentals",
+      "type": "boolean",
+      "title": "Include vacation rentals",
+      "description": "Google sometimes mixes vacation rentals (Vrbo and similar) into hotel results. Turn off to return hotels only. Each row has a type field either way.",
+      "default": true
+    },
+    {
+      "name": "gl",
+      "type": "string",
+      "title": "Country (gl)",
+      "description": "Two-letter Google country code that sets the market, e.g. us, gb, de.",
+      "default": "us"
+    },
+    {
+      "name": "hl",
+      "type": "string",
+      "title": "Language (hl)",
+      "description": "Google interface language, e.g. en, de, fr. English gives the most consistent fields.",
+      "default": "en"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "thumbnail",
+      "type": "",
+      "description": "Photo"
+    },
+    {
+      "name": "position",
+      "type": "",
+      "description": "Position"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Name"
+    },
+    {
+      "name": "pricePerNight",
+      "type": "",
+      "description": "PricePerNight"
+    },
+    {
+      "name": "pricePerNightWithTaxes",
+      "type": "",
+      "description": "PricePerNightWithTaxes"
+    },
+    {
+      "name": "totalPriceWithTaxes",
+      "type": "",
+      "description": "TotalPriceWithTaxes"
+    },
+    {
+      "name": "currency",
+      "type": "",
+      "description": "Currency"
+    },
+    {
+      "name": "hotelClass",
+      "type": "",
+      "description": "HotelClass"
+    },
+    {
+      "name": "rating",
+      "type": "",
+      "description": "Rating"
+    },
+    {
+      "name": "reviewsCount",
+      "type": "",
+      "description": "ReviewsCount"
+    },
+    {
+      "name": "type",
+      "type": "",
+      "description": "Type"
+    },
+    {
+      "name": "checkIn",
+      "type": "",
+      "description": "CheckIn"
+    },
+    {
+      "name": "checkOut",
+      "type": "",
+      "description": "CheckOut"
+    },
+    {
+      "name": "query",
+      "type": "",
+      "description": "Query"
+    },
+    {
+      "name": "googleUrl",
+      "type": "",
+      "description": "Google link"
+    }
+  ],
+  "description": "Scrape Google Hotels prices for any city, area or hotel name and dates. Get nightly and total price with taxes, star class, rating, review count, amenities, coordinates, check-in times, photos, website and Google property token. No API key, no login.",
+  "page": "https://gouda-studios-agent-tools.vercel.app/tools/google-hotels-scraper/",
+  "pricing": {
+    "model": "pay-per-event",
+    "currency": "USD",
+    "platformUsageFee": false,
+    "events": [
+      {
+        "name": "apify-actor-start",
+        "price": 5e-05
+      },
+      {
+        "name": "hotel",
+        "price": 0.003,
+        "per": "hotel"
+      }
+    ]
+  },
+  "call": {
+    "apifyApi": {
+      "method": "POST",
+      "url": "https://api.apify.com/v2/acts/gouda_studios~google-hotels-scraper/run-sync-get-dataset-items",
+      "auth": "Bearer APIFY_TOKEN or ?token=",
+      "body": "input JSON"
+    },
+    "mcp": {
+      "server": "https://mcp.apify.com",
+      "actor": "gouda_studios/google-hotels-scraper"
+    },
+    "agenticPayments": [
+      "x402",
+      "Skyfire"
+    ]
+  },
+  "exampleInput": {
+    "queries": [
+      "hotels in Las Vegas"
+    ],
+    "checkIn": "2027-01-10",
+    "checkOut": "2027-01-12",
+    "adults": 2,
+    "currency": "USD",
+    "maxResults": 20
+  },
+  "sampleOutput": {
+    "type": "hotel",
+    "query": "hotels in Las Vegas",
+    "name": "Wynn Las Vegas",
+    "pricePerNight": 187,
+    "pricePerNightWithTaxes": 212,
+    "totalPrice": 374,
+    "totalPriceWithTaxes": 424,
+    "priceText": "$187",
+    "currency": "USD",
+    "priceNote": null,
+    "rating": 4.7,
+    "reviewsCount": 66508,
+    "hotelClass": 5,
+    "hotelClassText": "5-star hotel",
+    "description": "Lavish casino resort with luxe rooms, destination dining, shows & celebrity DJ-driven nightlife.",
+    "address": null,
+    "phone": null,
+    "latitude": 36.126118999999996,
+    "longitude": -115.16195829999998,
+    "checkInTime": "3:00 PM",
+    "checkOutTime": "12:00 PM",
+    "amenities": [
+      "Breakfast",
+      "Free Wi-Fi",
+      "Parking",
+      "Outdoor pool",
+      "Hot tub"
+    ],
+    "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLcNxueay1-ijN-Ym6-m5IdB6mxCP3q3ZNj5z7dRsE-jeZpsEv9TI374l9S7cJdIAY-eG3nkNgg4p17fwB552Q0YHEXmaNsNjVDoYb7IOuziYTgiKR9wlaarduPMS_bQzHKqO4PPLQ=s150-w92-h150-n-k-no",
+    "photos": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLcNxueay1-ijN-Ym6-m5IdB6mxCP3q3ZNj5z7dRsE-jeZpsEv9TI374l9S7cJdIAY-eG3nkNgg4p17fwB552Q0YHEXmaNsNjVDoYb7IOuziYTgiKR9wlaarduPMS_bQzHKqO4PPLQ=s287-w287-h192-n-k-no-v1",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLc4yNPvBMmqlqUmIWCkyOW0GtiD1Yt2OrZ06E5ucXSkhm2L1uI3U4EdP8j0tVuB5RdZdbUsgWOuTEVEwgrtetDRp5ygslj5_WNWNzIhxVTOBED32oeg4lFjPudgtEixds0cXrYK=s287-w287-h192-n-k-no-v1"
+    ],
+    "website": "https://www.wynnlasvegas.com/",
+    "propertyToken": "ChYI7d_t3bzuzuCxARoJL20vMDM4Z25iEAE",
+    "googleUrl": "https://www.google.com/travel/hotels/entity/ChYI7d_t3bzuzuCxARoJL20vMDM4Z25iEAE?q=hotels%20in%20Las%20Vegas&ts=CAESCgoCCAMKAggDEAEaIAoCGgASGhIUCgcI6g8QDBgQEgcI6g8QDBgSGAIyAggBKgkKBToDVVNEGgA&hl=en&gl=us&curr=USD",
+    "mapsFeatureId": "0x80c8c422de2a8695:0xb1c13b73cbbb6fed",
+    "checkIn": "2026-12-16",
+    "checkOut": "2026-12-18",
+    "nights": 2,
+    "adults": 2,
+    "scrapedAt": "2026-12-02T18:00:08+00:00",
+    "position": 15
+  },
+  "inputSchema": {
+    "title": "Google Hotels Scraper input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+      "queries": {
+        "title": "Search queries",
+        "type": "array",
+        "editor": "stringList",
+        "description": "What you would type into Google Hotels: a city, area, landmark or hotel name, e.g. \"hotels in Las Vegas\", \"Paris 8th arrondissement\", \"Bellagio Las Vegas\". One search per line.",
+        "prefill": [
+          "hotels in Las Vegas"
+        ]
+      },
+      "checkIn": {
+        "title": "Check-in date",
+        "type": "string",
+        "editor": "datepicker",
+        "description": "Check-in date (YYYY-MM-DD). Defaults to 14 days from today."
+      },
+      "checkOut": {
+        "title": "Check-out date",
+        "type": "string",
+        "editor": "datepicker",
+        "description": "Check-out date (YYYY-MM-DD). Defaults to one night after check-in."
+      },
+      "adults": {
+        "title": "Adults",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 12,
+        "default": 2,
+        "description": "Number of adult guests."
+      },
+      "childrenAges": {
+        "title": "Children ages",
+        "type": "array",
+        "editor": "stringList",
+        "description": "Optional ages of children, one per line (e.g. 5, 9). Leave empty for no children."
+      },
+      "currency": {
+        "title": "Currency",
+        "type": "string",
+        "default": "USD",
+        "description": "Three-letter currency code for prices, e.g. USD, EUR, GBP, JPY.",
+        "editor": "textfield"
+      },
+      "maxResults": {
+        "title": "Max results per query",
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 500,
+        "default": 20,
+        "description": "Maximum number of properties to return per query. Google shows about 20 per page; the actor pages automatically."
+      },
+      "includeVacationRentals": {
+        "title": "Include vacation rentals",
+        "type": "boolean",
+        "default": true,
+        "description": "Google sometimes mixes vacation rentals (Vrbo and similar) into hotel results. Turn off to return hotels only. Each row has a type field either way."
+      },
+      "gl": {
+        "title": "Country (gl)",
+        "type": "string",
+        "default": "us",
+        "description": "Two-letter Google country code that sets the market, e.g. us, gb, de.",
+        "editor": "textfield"
+      },
+      "hl": {
+        "title": "Language (hl)",
+        "type": "string",
+        "default": "en",
+        "description": "Google interface language, e.g. en, de, fr. English gives the most consistent fields.",
+        "editor": "textfield"
+      }
+    },
+    "required": [
+      "queries"
+    ]
+  },
+  "contact": "m0f@mail.grokbot.com"
+}

@@ -21,6 +21,7 @@
 /tools/telegram-channel-scraper/
 /tools/uspto-trademark-screener/
 /tools/youtube-video-channel-scraper/
+/tools/google-hotels-scraper/
 /tools/sam-gov-opportunities-feed.json
 /tools/sec-edgar-filings-feed.json
 /tools/usaspending-awards-search.json
@@ -39,6 +40,7 @@
 /tools/telegram-channel-scraper.json
 /tools/uspto-trademark-screener.json
 /tools/youtube-video-channel-scraper.json
+/tools/google-hotels-scraper.json
 /guides/how-to-find-a-company-lei-number/
 /guides/how-to-check-if-an-lei-is-valid-and-find-the-parent-company/
 /guides/how-to-track-federal-contract-awards/

@@ -1,10 +1,10 @@
 {
   "serverInfo": {
     "name": "Gouda Studios Agent Tools",
-    "version": "1.0.1"
+    "version": "1.0.2"
   },
   "name": "Gouda Studios Agent Tools",
-  "description": "Agent-payable data tools via Apify's hosted MCP server: SAM.gov, SEC EDGAR, USAspending, GLEIF, website contacts, App Store, Google Play, Chrome Web Store and Shopify reviews, ATS jobs, YouTube, Instagram, TikTok and Telegram data, Spotify play counts, Google Trends, USPTO trademark screening, merch marketplace counts and Adobe Stock keyword gaps.",
+  "description": "Agent-payable data tools via Apify's hosted MCP server: SAM.gov, SEC EDGAR, USAspending, GLEIF, website contacts, App Store, Google Play, Chrome Web Store and Shopify reviews, ATS jobs, YouTube, Instagram, TikTok and Telegram data, Spotify play counts, Google Hotels prices, Google Trends, USPTO trademark screening, merch marketplace counts and Adobe Stock keyword gaps.",
   "url": "https://gouda-studios-agent-tools.vercel.app/mcp",
   "transport": {
     "type": "streamable-http",
@@ -1693,6 +1693,124 @@
       },
       "annotations": {
         "title": "gouda_studios/youtube-video-channel-scraper",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "gouda_studios--google-hotels-scraper",
+      "title": "gouda_studios/google-hotels-scraper",
+      "description": "Returns Google Hotels prices for any city, area or hotel name and dates: nightly and total price with taxes, star class, rating, reviews, amenities, and coordinates. Use for hotel price data without an API key.",
+      "inputSchema": {
+        "title": "Google Hotels Scraper input",
+        "type": "object",
+        "properties": {
+          "queries": {
+            "title": "Search queries",
+            "description": "**REQUIRED** What you would type into Google Hotels: a city, area, landmark or hotel name, e.g. \"hotels in Las Vegas\", \"Paris 8th arrondissement\", \"Bellagio Las Vegas\". One search per line.\nExample values: [\"hotels in Las Vegas\"]",
+            "type": "array",
+            "prefill": [
+              "hotels in Las Vegas"
+            ],
+            "items": {
+              "title": "Search queries",
+              "description": "**REQUIRED** What you would type into Google Hotels: a city, area, landmark or hotel name, e.g. \"hotels in Las Vegas\", \"Paris 8th arrondissement\", \"Bellagio Las Vegas\". One search per line.",
+              "type": "string"
+            },
+            "examples": [
+              "hotels in Las Vegas"
+            ]
+          },
+          "checkIn": {
+            "title": "Check-in date",
+            "description": "Check-in date (YYYY-MM-DD). Defaults to 14 days from today.",
+            "type": "string"
+          },
+          "checkOut": {
+            "title": "Check-out date",
+            "description": "Check-out date (YYYY-MM-DD). Defaults to one night after check-in.",
+            "type": "string"
+          },
+          "adults": {
+            "title": "Adults",
+            "description": "Number of adult guests.\nExample values: 2",
+            "type": "integer",
+            "default": 2,
+            "examples": [
+              2
+            ]
+          },
+          "childrenAges": {
+            "title": "Children ages",
+            "description": "Optional ages of children, one per line (e.g. 5, 9). Leave empty for no children.",
+            "type": "array",
+            "items": {
+              "title": "Children ages",
+              "description": "Optional ages of children, one per line (e.g. 5, 9). Leave empty for no children.",
+              "type": "string"
+            }
+          },
+          "currency": {
+            "title": "Currency",
+            "description": "Three-letter currency code for prices, e.g. USD, EUR, GBP, JPY.\nExample values: \"USD\"",
+            "type": "string",
+            "default": "USD",
+            "examples": [
+              "USD"
+            ]
+          },
+          "maxResults": {
+            "title": "Max results per query",
+            "description": "Maximum number of properties to return per query. Google shows about 20 per page; the actor pages automatically.\nExample values: 20",
+            "type": "integer",
+            "default": 20,
+            "examples": [
+              20
+            ]
+          },
+          "includeVacationRentals": {
+            "title": "Include vacation rentals",
+            "description": "Google sometimes mixes vacation rentals (Vrbo and similar) into hotel results. Turn off to return hotels only. Each row has a type field either way.\nExample values: true",
+            "type": "boolean",
+            "default": true,
+            "examples": [
+              true
+            ]
+          },
+          "gl": {
+            "title": "Country (gl)",
+            "description": "Two-letter Google country code that sets the market, e.g. us, gb, de.\nExample values: \"us\"",
+            "type": "string",
+            "default": "us",
+            "examples": [
+              "us"
+            ]
+          },
+          "hl": {
+            "title": "Language (hl)",
+            "description": "Google interface language, e.g. en, de, fr. English gives the most consistent fields.\nExample values: \"en\"",
+            "type": "string",
+            "default": "en",
+            "examples": [
+              "en"
+            ]
+          },
+          "waitSecs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 45,
+            "default": 30,
+            "description": "Seconds to wait for the run to finish (0-45)."
+          }
+        },
+        "required": [
+          "queries"
+        ],
+        "$id": "https://apify.com/mcp/gouda_studios--google-hotels-scraper/schema.json"
+      },
+      "annotations": {
+        "title": "gouda_studios/google-hotels-scraper",
         "readOnlyHint": false,
         "destructiveHint": true,
         "openWorldHint": true

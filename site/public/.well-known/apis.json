@@ -1,11 +1,11 @@
 {
   "aid": "gouda-studios-agent-tools.vercel.app",
   "name": "Gouda Studios Agent Tools",
-  "description": "Agent-payable data tools on Apify: SAM.gov contract opportunities, SEC EDGAR filings, USAspending federal awards, GLEIF company LEI lookup, website contact extraction, app and extension reviews, ATS job listings, YouTube, Instagram, TikTok and Telegram data, Spotify play counts, Google Trends, USPTO trademark screening, merch marketplace counts and Adobe Stock keyword gaps. Clean JSON, pay per result.",
+  "description": "Agent-payable data tools on Apify: SAM.gov contract opportunities, SEC EDGAR filings, USAspending federal awards, GLEIF company LEI lookup, website contact extraction, app and extension reviews, ATS job listings, YouTube, Instagram, TikTok and Telegram data, Spotify play counts, Google Hotels prices, Google Trends, USPTO trademark screening, merch marketplace counts and Adobe Stock keyword gaps. Clean JSON, pay per result.",
   "image": "https://gouda-studios-agent-tools.vercel.app/favicon.svg",
   "url": "https://gouda-studios-agent-tools.vercel.app/apis.json",
   "created": "2026-10-17",
-  "modified": "2026-11-25",
+  "modified": "2026-12-02",
   "specificationVersion": "0.19",
   "tags": [
     "government data",
@@ -711,6 +711,44 @@
           "url": "https://apify.com/gouda_studios/youtube-video-channel-scraper/pricing"
         }
       ]
+    },
+    {
+      "aid": "gouda-studios-agent-tools.vercel.app:google-hotels-scraper",
+      "name": "Google Hotels Scraper",
+      "description": "Scrape Google Hotels prices for any city, area or hotel name and dates. Get nightly and total price with taxes, star class, rating, review count, amenities, coordinates, check-in times, photos, website and Google property token. No API key, no login. Pricing: $0.00005 per run + $0.003 per hotel.",
+      "humanURL": "https://gouda-studios-agent-tools.vercel.app/tools/google-hotels-scraper/",
+      "baseURL": "https://api.apify.com/v2",
+      "tags": [
+        "Travel data",
+        "Apify",
+        "JSON"
+      ],
+      "properties": [
+        {
+          "type": "OpenAPI",
+          "url": "https://gouda-studios-agent-tools.vercel.app/openapi.json"
+        },
+        {
+          "type": "Documentation",
+          "url": "https://apify.com/gouda_studios/google-hotels-scraper"
+        },
+        {
+          "type": "JSONSchema",
+          "url": "https://gouda-studios-agent-tools.vercel.app/tools/google-hotels-scraper.json"
+        },
+        {
+          "type": "LLMsTxt",
+          "url": "https://gouda-studios-agent-tools.vercel.app/llms.txt"
+        },
+        {
+          "type": "MCPServer",
+          "url": "https://mcp.apify.com/?tools=gouda_studios/google-hotels-scraper"
+        },
+        {
+          "type": "Pricing",
+          "url": "https://apify.com/gouda_studios/google-hotels-scraper/pricing"
+        }
+      ]
     }
   ],
   "common": [
@@ -728,7 +766,7 @@
     },
     {
       "type": "MCPServer",
-      "url": "https://mcp.apify.com/?tools=gouda_studios/sam-gov-opportunities-feed,gouda_studios/sec-edgar-filings-feed,gouda_studios/usaspending-awards-search,gouda_studios/gleif-company-lei-lookup,gouda_studios/website-contact-extractor,gouda_studios/youtube-transcript-extractor,gouda_studios/google-trends-scraper,gouda_studios/merch-marketplace-counts,gouda_studios/adobe-stock-keyword-gap-scanner,gouda_studios/app-store-google-play-reviews,gouda_studios/ats-jobs-scraper,gouda_studios/chrome-web-store-reviews,gouda_studios/instagram-tiktok-transcript-scraper,gouda_studios/shopify-app-store-reviews,gouda_studios/spotify-play-count-scraper,gouda_studios/telegram-channel-scraper,gouda_studios/uspto-trademark-screener,gouda_studios/youtube-video-channel-scraper"
+      "url": "https://mcp.apify.com/?tools=gouda_studios/sam-gov-opportunities-feed,gouda_studios/sec-edgar-filings-feed,gouda_studios/usaspending-awards-search,gouda_studios/gleif-company-lei-lookup,gouda_studios/website-contact-extractor,gouda_studios/youtube-transcript-extractor,gouda_studios/google-trends-scraper,gouda_studios/merch-marketplace-counts,gouda_studios/adobe-stock-keyword-gap-scanner,gouda_studios/app-store-google-play-reviews,gouda_studios/ats-jobs-scraper,gouda_studios/chrome-web-store-reviews,gouda_studios/instagram-tiktok-transcript-scraper,gouda_studios/shopify-app-store-reviews,gouda_studios/spotify-play-count-scraper,gouda_studios/telegram-channel-scraper,gouda_studios/uspto-trademark-screener,gouda_studios/youtube-video-channel-scraper,gouda_studios/google-hotels-scraper"
     }
   ],
   "maintainers": [

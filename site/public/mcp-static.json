@@ -20,7 +20,7 @@
       "name": "gouda-studios-agent-tools",
       "title": "Gouda Studios Agent Tools",
       "version": "0.19.3",
-      "description": "MCP server for Gouda Studios data tools: government and company records, contacts, app and extension reviews, jobs, YouTube, TikTok, Instagram, Telegram, Spotify, Google Trends, trademark and merch research.",
+      "description": "MCP server for Gouda Studios data tools: government and company records, contacts, app and extension reviews, jobs, YouTube, TikTok, Instagram, Telegram, Spotify, Google Hotels, Google Trends, trademark and merch research.",
       "websiteUrl": "https://gouda-studios-agent-tools.vercel.app",
       "icons": [
         {
@@ -32,7 +32,7 @@
         }
       ]
     },
-    "instructions": "Gouda Studios Agent Tools exposes eighteen data Actors plus helpers to inspect runs and datasets.\nActor tools start a run and return results. Use get-actor-run, get-dataset-items, and get-key-value-store-record to read run output. Use abort-actor-run to stop an in-progress run."
+    "instructions": "Gouda Studios Agent Tools exposes nineteen data Actors plus helpers to inspect runs and datasets.\nActor tools start a run and return results. Use get-actor-run, get-dataset-items, and get-key-value-store-record to read run output. Use abort-actor-run to stop an in-progress run."
   },
   "tools": [
     {
@@ -7735,6 +7735,390 @@
       },
       "annotations": {
         "title": "gouda_studios/youtube-video-channel-scraper",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "openWorldHint": true
+      },
+      "execution": {
+        "taskSupport": "optional"
+      }
+    },
+    {
+      "name": "gouda_studios--google-hotels-scraper",
+      "title": "gouda_studios/google-hotels-scraper",
+      "description": "Returns Google Hotels prices for any city, area or hotel name and dates: nightly and total price with taxes, star class, rating, reviews, amenities, and coordinates. Use for hotel price data without an API key.",
+      "inputSchema": {
+        "title": "Google Hotels Scraper input",
+        "type": "object",
+        "properties": {
+          "queries": {
+            "title": "Search queries",
+            "description": "**REQUIRED** What you would type into Google Hotels: a city, area, landmark or hotel name, e.g. \"hotels in Las Vegas\", \"Paris 8th arrondissement\", \"Bellagio Las Vegas\". One search per line.\nExample values: [\"hotels in Las Vegas\"]",
+            "type": "array",
+            "prefill": [
+              "hotels in Las Vegas"
+            ],
+            "items": {
+              "title": "Search queries",
+              "description": "**REQUIRED** What you would type into Google Hotels: a city, area, landmark or hotel name, e.g. \"hotels in Las Vegas\", \"Paris 8th arrondissement\", \"Bellagio Las Vegas\". One search per line.",
+              "type": "string"
+            },
+            "examples": [
+              "hotels in Las Vegas"
+            ]
+          },
+          "checkIn": {
+            "title": "Check-in date",
+            "description": "Check-in date (YYYY-MM-DD). Defaults to 14 days from today.",
+            "type": "string"
+          },
+          "checkOut": {
+            "title": "Check-out date",
+            "description": "Check-out date (YYYY-MM-DD). Defaults to one night after check-in.",
+            "type": "string"
+          },
+          "adults": {
+            "title": "Adults",
+            "description": "Number of adult guests.\nExample values: 2",
+            "type": "integer",
+            "default": 2,
+            "examples": [
+              2
+            ]
+          },
+          "childrenAges": {
+            "title": "Children ages",
+            "description": "Optional ages of children, one per line (e.g. 5, 9). Leave empty for no children.",
+            "type": "array",
+            "items": {
+              "title": "Children ages",
+              "description": "Optional ages of children, one per line (e.g. 5, 9). Leave empty for no children.",
+              "type": "string"
+            }
+          },
+          "currency": {
+            "title": "Currency",
+            "description": "Three-letter currency code for prices, e.g. USD, EUR, GBP, JPY.\nExample values: \"USD\"",
+            "type": "string",
+            "default": "USD",
+            "examples": [
+              "USD"
+            ]
+          },
+          "maxResults": {
+            "title": "Max results per query",
+            "description": "Maximum number of properties to return per query. Google shows about 20 per page; the actor pages automatically.\nExample values: 20",
+            "type": "integer",
+            "default": 20,
+            "examples": [
+              20
+            ]
+          },
+          "includeVacationRentals": {
+            "title": "Include vacation rentals",
+            "description": "Google sometimes mixes vacation rentals (Vrbo and similar) into hotel results. Turn off to return hotels only. Each row has a type field either way.\nExample values: true",
+            "type": "boolean",
+            "default": true,
+            "examples": [
+              true
+            ]
+          },
+          "gl": {
+            "title": "Country (gl)",
+            "description": "Two-letter Google country code that sets the market, e.g. us, gb, de.\nExample values: \"us\"",
+            "type": "string",
+            "default": "us",
+            "examples": [
+              "us"
+            ]
+          },
+          "hl": {
+            "title": "Language (hl)",
+            "description": "Google interface language, e.g. en, de, fr. English gives the most consistent fields.\nExample values: \"en\"",
+            "type": "string",
+            "default": "en",
+            "examples": [
+              "en"
+            ]
+          },
+          "waitSecs": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 45,
+            "default": 30,
+            "description": "Seconds to wait for the run to finish (0-45)."
+          }
+        },
+        "required": [
+          "queries"
+        ],
+        "$id": "https://apify.com/mcp/gouda_studios--google-hotels-scraper/schema.json"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "runId": {
+            "type": "string",
+            "description": "Actor run ID"
+          },
+          "apifyConsoleUrl": {
+            "type": "string",
+            "description": "Personalized Apify Console link to the run; present only."
+          },
+          "actorId": {
+            "type": "string",
+            "description": "Stable Apify Actor ID from the run record"
+          },
+          "actorName": {
+            "type": "string",
+            "description": "\"username/actor-name\""
+          },
+          "status": {
+            "type": "string",
+            "description": "Run status: READY | RUNNING | TIMING-OUT | TIMED-OUT |."
+          },
+          "statusMessage": {
+            "type": "string",
+            "description": "Pass-through from Apify run.statusMessage"
+          },
+          "exitCode": {
+            "type": "number",
+            "description": "Actor process exit code; populated for terminal states."
+          },
+          "startedAt": {
+            "type": "string",
+            "description": "ISO timestamp when the run started"
+          },
+          "finishedAt": {
+            "type": "string",
+            "description": "ISO timestamp when the run finished (terminal states only)"
+          },
+          "stats": {
+            "type": "object",
+            "description": "Run statistics",
+            "properties": {
+              "runTimeSecs": {
+                "type": "number"
+              },
+              "computeUnits": {
+                "type": "number"
+              },
+              "memMaxBytes": {
+                "type": "number"
+              }
+            }
+          },
+          "storages": {
+            "type": "object",
+            "description": "Dataset and key-value store metadata, keyed by alias.",
+            "properties": {
+              "datasets": {
+                "type": "object",
+                "description": "Map of dataset alias \u2192 metadata. Key \"default\" is always.",
+                "properties": {
+                  "default": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Dataset ID"
+                      },
+                      "apifyConsoleUrl": {
+                        "type": "string",
+                        "description": "Personalized Apify Console link to the dataset; present."
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "itemCount": {
+                        "type": "number"
+                      },
+                      "inflatedBytes": {
+                        "type": "number",
+                        "description": "Approximate uncompressed byte size of the dataset. Use."
+                      },
+                      "fields": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Dataset field paths in dot notation (e.g. [\"metadata.url\"])"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  }
+                },
+                "required": [
+                  "default"
+                ],
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Dataset ID"
+                    },
+                    "apifyConsoleUrl": {
+                      "type": "string",
+                      "description": "Personalized Apify Console link to the dataset; present."
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "itemCount": {
+                      "type": "number"
+                    },
+                    "inflatedBytes": {
+                      "type": "number",
+                      "description": "Approximate uncompressed byte size of the dataset. Use."
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Dataset field paths in dot notation (e.g. [\"metadata.url\"])"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              },
+              "keyValueStores": {
+                "type": "object",
+                "description": "Map of key-value store alias \u2192 metadata. Key \"default\".",
+                "properties": {
+                  "default": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Key-value store ID"
+                      },
+                      "apifyConsoleUrl": {
+                        "type": "string",
+                        "description": "Personalized Apify Console link to the store; present."
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "keyCount": {
+                        "type": "number",
+                        "description": "Total number of keys (omitted when truncated)"
+                      },
+                      "keys": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Up to 50 key names"
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ]
+                  }
+                },
+                "required": [
+                  "default"
+                ],
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Key-value store ID"
+                    },
+                    "apifyConsoleUrl": {
+                      "type": "string",
+                      "description": "Personalized Apify Console link to the store; present."
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "keyCount": {
+                      "type": "number",
+                      "description": "Total number of keys (omitted when truncated)"
+                    },
+                    "keys": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Up to 50 key names"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ]
+                }
+              }
+            }
+          },
+          "tip": {
+            "type": "object",
+            "description": "Advisory guidance RAG Web Browser wrote to its key-value.",
+            "properties": {
+              "message": {
+                "type": "string",
+                "description": "Truncated to 300 characters, with a trailing ellipsis if."
+              },
+              "level": {
+                "type": "string",
+                "enum": [
+                  "info",
+                  "warning"
+                ],
+                "description": "Omitted when the Actor wrote an unrecognized level"
+              },
+              "recommendedActorId": {
+                "type": "string",
+                "description": "Apify Actor ID the tip recommends, when it names one"
+              },
+              "caveat": {
+                "type": "string",
+                "description": "Present when this session cannot run the Actor the tip."
+              }
+            },
+            "required": [
+              "message"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "description": "Past-tense summary of the run state"
+          },
+          "nextStep": {
+            "type": "string",
+            "description": "One primary follow-up action with identifiers interpolated"
+          }
+        },
+        "required": [
+          "runId",
+          "actorId",
+          "status",
+          "storages",
+          "summary",
+          "nextStep"
+        ]
+      },
+      "annotations": {
+        "title": "gouda_studios/google-hotels-scraper",
         "readOnlyHint": false,
         "destructiveHint": true,
         "openWorldHint": true

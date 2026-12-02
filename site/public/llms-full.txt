@@ -1525,3 +1525,102 @@ Sample output row:
   "scrapedAt": "2026-11-25T12:56:34+00:00"
 }
 ```
+
+
+## Google Hotels Scraper
+
+Scrape Google Hotels prices for any city, area or hotel name and dates. Get nightly and total price with taxes, star class, rating, review count, amenities, coordinates, check-in times, photos, website and Google property token. No API key, no login.
+
+Apify: https://apify.com/gouda_studios/google-hotels-scraper
+Actor ID for MCP: gouda_studios/google-hotels-scraper
+Pricing: $0.00005 per run start + $0.003 per hotel, no platform usage fee.
+
+Use cases:
+- Hotels and revenue managers tracking competitor rates for exact dates every day
+- Travel apps and booking tools showing live Google Hotels prices with ratings and amenities
+- Market researchers comparing nightly rates, star classes and review scores across cities
+- AI agents answering which hotels are available near a place for given dates, and at what price
+
+Input parameters:
+- queries (array): What you would type into Google Hotels: a city, area, landmark or hotel name, e.g. "hotels in Las Vegas", "Paris 8th arrondissement", "Bellagio Las Vegas". One search per line.
+- checkIn (string): Check-in date (YYYY-MM-DD). Defaults to 14 days from today.
+- checkOut (string): Check-out date (YYYY-MM-DD). Defaults to one night after check-in.
+- adults (integer, default 2): Number of adult guests.
+- childrenAges (array): Optional ages of children, one per line (e.g. 5, 9). Leave empty for no children.
+- currency (string, default "USD"): Three-letter currency code for prices, e.g. USD, EUR, GBP, JPY.
+- maxResults (integer, default 20): Maximum number of properties to return per query. Google shows about 20 per page; the actor pages automatically.
+- includeVacationRentals (boolean, default true): Google sometimes mixes vacation rentals (Vrbo and similar) into hotel results. Turn off to return hotels only. Each row has a type field either way.
+- gl (string, default "us"): Two-letter Google country code that sets the market, e.g. us, gb, de.
+- hl (string, default "en"): Google interface language, e.g. en, de, fr. English gives the most consistent fields.
+
+Output fields: thumbnail, position, name, pricePerNight, pricePerNightWithTaxes, totalPriceWithTaxes, currency, hotelClass, rating, reviewsCount, type, checkIn, checkOut, query, googleUrl
+
+Example input:
+```json
+{
+  "queries": [
+    "hotels in Las Vegas"
+  ],
+  "checkIn": "2027-01-10",
+  "checkOut": "2027-01-12",
+  "adults": 2,
+  "currency": "USD",
+  "maxResults": 20
+}
+```
+
+Call:
+```bash
+curl -X POST "https://api.apify.com/v2/acts/gouda_studios~google-hotels-scraper/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"queries": ["hotels in Las Vegas"], "checkIn": "2027-01-10", "checkOut": "2027-01-12", "adults": 2, "currency": "USD", "maxResults": 20}'
+```
+
+Sample output row:
+```json
+{
+  "type": "hotel",
+  "query": "hotels in Las Vegas",
+  "name": "Wynn Las Vegas",
+  "pricePerNight": 187,
+  "pricePerNightWithTaxes": 212,
+  "totalPrice": 374,
+  "totalPriceWithTaxes": 424,
+  "priceText": "$187",
+  "currency": "USD",
+  "priceNote": null,
+  "rating": 4.7,
+  "reviewsCount": 66508,
+  "hotelClass": 5,
+  "hotelClassText": "5-star hotel",
+  "description": "Lavish casino resort with luxe rooms, destination dining, shows & celebrity DJ-driven nightlife.",
+  "address": null,
+  "phone": null,
+  "latitude": 36.126118999999996,
+  "longitude": -115.16195829999998,
+  "checkInTime": "3:00 PM",
+  "checkOutTime": "12:00 PM",
+  "amenities": [
+    "Breakfast",
+    "Free Wi-Fi",
+    "Parking",
+    "Outdoor pool",
+    "Hot tub"
+  ],
+  "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLcNxueay1-ijN-Ym6-m5IdB6mxCP3q3ZNj5z7dRsE-jeZpsEv9TI374l9S7cJdIAY-eG3nkNgg4p17fwB552Q0YHEXmaNsNjVDoYb7IOuziYTgiKR9wlaarduPMS_bQzHKqO4PPLQ=s150-w92-h150-n-k-no",
+  "photos": [
+    "https://lh3.googleusercontent.com/grass-cs/AABkmLcNxueay1-ijN-Ym6-m5IdB6mxCP3q3ZNj5z7dRsE-jeZpsEv9TI374l9S7cJdIAY-eG3nkNgg4p17fwB552Q0YHEXmaNsNjVDoYb7IOuziYTgiKR9wlaarduPMS_bQzHKqO4PPLQ=s287-w287-h192-n-k-no-v1",
+    "https://lh3.googleusercontent.com/grass-cs/AABkmLc4yNPvBMmqlqUmIWCkyOW0GtiD1Yt2OrZ06E5ucXSkhm2L1uI3U4EdP8j0tVuB5RdZdbUsgWOuTEVEwgrtetDRp5ygslj5_WNWNzIhxVTOBED32oeg4lFjPudgtEixds0cXrYK=s287-w287-h192-n-k-no-v1"
+  ],
+  "website": "https://www.wynnlasvegas.com/",
+  "propertyToken": "ChYI7d_t3bzuzuCxARoJL20vMDM4Z25iEAE",
+  "googleUrl": "https://www.google.com/travel/hotels/entity/ChYI7d_t3bzuzuCxARoJL20vMDM4Z25iEAE?q=hotels%20in%20Las%20Vegas&ts=CAESCgoCCAMKAggDEAEaIAoCGgASGhIUCgcI6g8QDBgQEgcI6g8QDBgSGAIyAggBKgkKBToDVVNEGgA&hl=en&gl=us&curr=USD",
+  "mapsFeatureId": "0x80c8c422de2a8695:0xb1c13b73cbbb6fed",
+  "checkIn": "2026-12-16",
+  "checkOut": "2026-12-18",
+  "nights": 2,
+  "adults": 2,
+  "scrapedAt": "2026-12-02T18:00:08+00:00",
+  "position": 15
+}
+```

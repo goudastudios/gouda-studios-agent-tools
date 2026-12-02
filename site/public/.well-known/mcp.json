@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "app.vercel.gouda-studios-agent-tools/gouda-studios-agent-tools",
   "title": "Gouda Studios Agent Tools",
-  "description": "18 pay-per-result tools: SEC, SAM.gov, YouTube, Instagram, TikTok, Telegram, Trends, reviews, jobs",
-  "version": "1.0.1",
+  "description": "19 pay-per-result tools: SEC, SAM.gov, YouTube, TikTok, Telegram, Hotels, Trends, reviews, jobs",
+  "version": "1.0.2",
   "websiteUrl": "https://gouda-studios-agent-tools.vercel.app",
   "repository": {
     "url": "https://github.com/goudastudios/gouda-studios-agent-tools",

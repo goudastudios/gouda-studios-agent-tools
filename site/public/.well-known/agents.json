@@ -27,7 +27,8 @@
       "gouda_studios/spotify-play-count-scraper",
       "gouda_studios/telegram-channel-scraper",
       "gouda_studios/uspto-trademark-screener",
-      "gouda_studios/youtube-video-channel-scraper"
+      "gouda_studios/youtube-video-channel-scraper",
+      "gouda_studios/google-hotels-scraper"
     ]
   },
   "payments": [

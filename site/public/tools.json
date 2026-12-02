@@ -782,6 +782,47 @@
         ]
       },
       "json": "https://gouda-studios-agent-tools.vercel.app/tools/youtube-video-channel-scraper.json"
+    },
+    {
+      "slug": "google-hotels-scraper",
+      "name": "Google Hotels Scraper",
+      "description": "Scrape Google Hotels prices for any city, area or hotel name and dates. Get nightly and total price with taxes, star class, rating, review count, amenities, coordinates, check-in times, photos, website and Google property token. No API key, no login.",
+      "actor": "gouda_studios/google-hotels-scraper",
+      "apify": "https://apify.com/gouda_studios/google-hotels-scraper",
+      "page": "https://gouda-studios-agent-tools.vercel.app/tools/google-hotels-scraper/",
+      "pricing": {
+        "model": "pay-per-event",
+        "currency": "USD",
+        "platformUsageFee": false,
+        "events": [
+          {
+            "name": "apify-actor-start",
+            "price": 5e-05
+          },
+          {
+            "name": "hotel",
+            "price": 0.003,
+            "per": "hotel"
+          }
+        ]
+      },
+      "call": {
+        "apifyApi": {
+          "method": "POST",
+          "url": "https://api.apify.com/v2/acts/gouda_studios~google-hotels-scraper/run-sync-get-dataset-items",
+          "auth": "Bearer APIFY_TOKEN or ?token=",
+          "body": "input JSON"
+        },
+        "mcp": {
+          "server": "https://mcp.apify.com",
+          "actor": "gouda_studios/google-hotels-scraper"
+        },
+        "agenticPayments": [
+          "x402",
+          "Skyfire"
+        ]
+      },
+      "json": "https://gouda-studios-agent-tools.vercel.app/tools/google-hotels-scraper.json"
     }
   ]
 }
