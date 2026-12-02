@@ -1080,7 +1080,7 @@ Sample output row:
 
 ## Instagram Reels, TikTok and Podcast Transcripts
 
-Transcripts with timestamps for Instagram Reels, TikTok, podcast RSS feeds and any audio/video file URL (mp3, m4a, mp4, wav). Native TikTok captions first, built-in Whisper speech-to-text for the rest. Optional speaker labels (who said what). No login, no API key.
+Transcripts with timestamps for Instagram Reels, TikTok, X (Twitter) videos, podcast RSS feeds and any audio/video file URL (mp3, m4a, mp4, wav). Native TikTok captions first, built-in Whisper speech-to-text for the rest. Optional speaker labels (who said what). No login, no API key.
 
 Apify: https://apify.com/gouda_studios/instagram-tiktok-transcript-scraper
 Actor ID for MCP: gouda_studios/instagram-tiktok-transcript-scraper

@@ -1193,7 +1193,7 @@
     {
       "name": "gouda_studios--instagram-tiktok-transcript-scraper",
       "title": "gouda_studios/instagram-tiktok-transcript-scraper",
-      "description": "Returns timestamped transcripts for Instagram Reels, TikTok videos, podcast RSS episodes, and audio or video file URLs. Use when you need what a short video or episode says.",
+      "description": "Returns timestamped transcripts for Instagram Reels, TikTok videos, X (Twitter) videos, podcast RSS episodes, and audio or video file URLs. Use when you need what a short video or episode says.",
       "inputSchema": {
         "title": "Instagram & TikTok transcript input",
         "type": "object",

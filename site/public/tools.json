@@ -505,7 +505,7 @@
     {
       "slug": "instagram-tiktok-transcript-scraper",
       "name": "Instagram Reels, TikTok and Podcast Transcripts",
-      "description": "Transcripts with timestamps for Instagram Reels, TikTok, podcast RSS feeds and any audio/video file URL (mp3, m4a, mp4, wav). Native TikTok captions first, built-in Whisper speech-to-text for the rest. Optional speaker labels (who said what). No login, no API key.",
+      "description": "Transcripts with timestamps for Instagram Reels, TikTok, X (Twitter) videos, podcast RSS feeds and any audio/video file URL (mp3, m4a, mp4, wav). Native TikTok captions first, built-in Whisper speech-to-text for the rest. Optional speaker labels (who said what). No login, no API key.",
       "actor": "gouda_studios/instagram-tiktok-transcript-scraper",
       "apify": "https://apify.com/gouda_studios/instagram-tiktok-transcript-scraper",
       "page": "https://gouda-studios-agent-tools.vercel.app/tools/instagram-tiktok-transcript-scraper/",
