@@ -59,7 +59,7 @@ TOOLS=[
  dict(slug='youtube-video-channel-scraper',name='YouTube Video, Channel, Search and Comments Scraper',unit='video',price=0.0003,start=0.00005,cat='Video data',cap='maxTotalResults',extra=[('comment',0.0003),('channel',0.002)],
   ex={"searchQueries":["home workout"],"maxResultsPerQuery":30,"sortBy":"views","uploadedWithin":"month"},
   uses=["Creators and agencies researching top videos, views and likes for a topic","Finding YouTube channels by keyword with subscribers, video counts and external links","Pulling comments and replies for sentiment and audience research","AI agents that need YouTube video, channel or comment data as JSON without an API key"]),
- dict(slug='google-hotels-scraper',name='Google Hotels Scraper',unit='hotel',price=0.003,start=0.00005,cat='Travel data',cap='maxResults',
+ dict(slug='google-hotels-scraper',name='Google Hotels Scraper',unit='hotel',price=0.001,start=0.00005,cat='Travel data',cap='maxResults',
   ex={"queries":["hotels in Las Vegas"],"checkIn":"2027-01-10","checkOut":"2027-01-12","adults":2,"currency":"USD","maxResults":20},
   uses=["Hotels and revenue managers tracking competitor rates for exact dates every day","Travel apps and booking tools showing live Google Hotels prices with ratings and amenities","Market researchers comparing nightly rates, star classes and review scores across cities","AI agents answering which hotels are available near a place for given dates, and at what price"]),
 ]

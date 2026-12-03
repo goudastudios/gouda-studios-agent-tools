@@ -1080,7 +1080,7 @@ Sample output row:
 
 ## Instagram Reels, TikTok and Podcast Transcripts
 
-Transcripts with timestamps for Instagram Reels, TikTok, X (Twitter) videos, podcast RSS feeds and any audio/video file URL (mp3, m4a, mp4, wav). Native TikTok captions first, built-in Whisper speech-to-text for the rest. Optional speaker labels (who said what). No login, no API key.
+Transcripts with timestamps for Instagram Reels, TikTok, X (Twitter) videos, podcast RSS feeds and any audio/video file URL (mp3, m4a, mp4, wav). Native TikTok captions first, built-in Whisper speech-to-text for the rest. Optional speaker labels. No login, no API key.
 
 Apify: https://apify.com/gouda_studios/instagram-tiktok-transcript-scraper
 Actor ID for MCP: gouda_studios/instagram-tiktok-transcript-scraper
@@ -1093,7 +1093,7 @@ Use cases:
 - AI agents that need what a Reel, TikTok or audio file actually says, with timestamps
 
 Input parameters:
-- videoUrls (array): Instagram Reel/post links, TikTok video links (including vm.tiktok.com short links), direct audio/video file URLs (mp3, m4a, mp4, wav, webm, ogg), and podcast RSS feed URLs (the latest episodes are transcribed). An Instagram profile link is treated as a username.
+- videoUrls (array): Instagram Reel/post links, TikTok video links (including vm.tiktok.com short links), X (Twitter) post links with a video (x.com/<user>/status/<id>), direct audio/video file URLs (mp3, m4a, mp4, wav, webm, ogg), and podcast RSS feed URLs (the latest episodes are transcribed). An Instagram profile link is treated as a username.
 - instagramUsernames (array): Transcribe the most recent video posts and reels of public Instagram accounts. Best effort: Instagram returns up to about 12 recent posts without login.
 - maxReelsPerProfile (integer, default 6): How many recent videos to take from each username. Without login Instagram only exposes the latest ~6 posts of a profile (photos are skipped), so you may get fewer.
 - maxEpisodesPerFeed (integer, default 5): For podcast RSS feed URLs, how many of the newest episodes to transcribe.
@@ -1533,7 +1533,7 @@ Scrape Google Hotels prices for any city, area or hotel name and dates. Get nigh
 
 Apify: https://apify.com/gouda_studios/google-hotels-scraper
 Actor ID for MCP: gouda_studios/google-hotels-scraper
-Pricing: $0.00005 per run start + $0.003 per hotel, no platform usage fee.
+Pricing: $0.00005 per run start + $0.001 per hotel, no platform usage fee.
 
 Use cases:
 - Hotels and revenue managers tracking competitor rates for exact dates every day

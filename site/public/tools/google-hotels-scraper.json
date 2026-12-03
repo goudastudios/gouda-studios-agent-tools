@@ -173,7 +173,7 @@
       },
       {
         "name": "hotel",
-        "price": 0.003,
+        "price": 0.001,
         "per": "hotel"
       }
     ]

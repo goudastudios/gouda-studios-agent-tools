@@ -16,7 +16,7 @@
       "name": "videoUrls",
       "type": "array",
       "title": "Video URLs",
-      "description": "Instagram Reel/post links, TikTok video links (including vm.tiktok.com short links), direct audio/video file URLs (mp3, m4a, mp4, wav, webm, ogg), and podcast RSS feed URLs (the latest episodes are transcribed). An Instagram profile link is treated as a username.",
+      "description": "Instagram Reel/post links, TikTok video links (including vm.tiktok.com short links), X (Twitter) post links with a video (x.com/<user>/status/<id>), direct audio/video file URLs (mp3, m4a, mp4, wav, webm, ogg), and podcast RSS feed URLs (the latest episodes are transcribed). An Instagram profile link is treated as a username.",
       "default": null
     },
     {
@@ -192,7 +192,7 @@
       "description": "Error"
     }
   ],
-  "description": "Transcripts with timestamps for Instagram Reels, TikTok, X (Twitter) videos, podcast RSS feeds and any audio/video file URL (mp3, m4a, mp4, wav). Native TikTok captions first, built-in Whisper speech-to-text for the rest. Optional speaker labels (who said what). No login, no API key.",
+  "description": "Transcripts with timestamps for Instagram Reels, TikTok, X (Twitter) videos, podcast RSS feeds and any audio/video file URL (mp3, m4a, mp4, wav). Native TikTok captions first, built-in Whisper speech-to-text for the rest. Optional speaker labels. No login, no API key.",
   "page": "https://gouda-studios-agent-tools.vercel.app/tools/instagram-tiktok-transcript-scraper/",
   "pricing": {
     "model": "pay-per-event",
@@ -311,7 +311,7 @@
         "title": "Video URLs",
         "type": "array",
         "editor": "stringList",
-        "description": "Instagram Reel/post links, TikTok video links (including vm.tiktok.com short links), direct audio/video file URLs (mp3, m4a, mp4, wav, webm, ogg), and podcast RSS feed URLs (the latest episodes are transcribed). An Instagram profile link is treated as a username.",
+        "description": "Instagram Reel/post links, TikTok video links (including vm.tiktok.com short links), X (Twitter) post links with a video (x.com/<user>/status/<id>), direct audio/video file URLs (mp3, m4a, mp4, wav, webm, ogg), and podcast RSS feed URLs (the latest episodes are transcribed). An Instagram profile link is treated as a username.",
         "prefill": [
           "https://www.tiktok.com/@brittany_broski/video/7257949160907935022",
           "https://www.instagram.com/reel/DWcvc9XjbgI/"
