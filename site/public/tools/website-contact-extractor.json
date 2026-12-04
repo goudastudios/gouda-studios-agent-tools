@@ -1,7 +1,7 @@
 {
   "slug": "website-contact-extractor",
-  "name": "Website Contact Extractor",
-  "title": "Website Contact Extractor: Emails, Phones, Socials per Site",
+  "name": "Contact Details Scraper",
+  "title": "Contact Details Scraper: Emails, Phones & Socials from Websites",
   "actor": "gouda_studios/website-contact-extractor",
   "apify": "https://apify.com/gouda_studios/website-contact-extractor",
   "cat": "Lead generation",
@@ -199,7 +199,7 @@
       "description": ""
     }
   ],
-  "description": "Extract emails, phone numbers, social media links and addresses from any list of websites. One clean deduplicated row per site, Cloudflare-protected emails decoded, phones validated, MX checked. Pay only for sites where an email or phone is found.",
+  "description": "Contact details scraper and email extractor for lead gen. Give it any list of websites and get emails, phones, LinkedIn, Facebook, Instagram, X and TikTok links and addresses, one deduplicated row per site. Pay only for sites where contacts are found.",
   "page": "https://gouda-studios-agent-tools.vercel.app/tools/website-contact-extractor/",
   "pricing": {
     "model": "pay-per-event",

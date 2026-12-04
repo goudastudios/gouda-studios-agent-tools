@@ -1,7 +1,7 @@
 {
   "slug": "youtube-video-channel-scraper",
-  "name": "YouTube Video, Channel, Search and Comments Scraper",
-  "title": "YouTube Video, Channel, Search & Comments Scraper",
+  "name": "YouTube Scraper: Videos, Channels, Search and Comments",
+  "title": "YouTube Scraper: Videos, Channels, Shorts, Search & Comments",
   "actor": "gouda_studios/youtube-video-channel-scraper",
   "apify": "https://apify.com/gouda_studios/youtube-video-channel-scraper",
   "cat": "Video data",
@@ -212,7 +212,7 @@
       "description": "Url"
     }
   ],
-  "description": "YouTube data in one actor: video details, channel videos, shorts, keyword search, channel search by keyword, playlists and comments. Views, likes, publish date, tags, subscribers, channel video counts. $0.30/1K videos, $2/1K channels. No API key, no proxy.",
+  "description": "YouTube scraper for videos, channels, Shorts, search results, playlists and comments. Get views, likes, publish date, tags, subscribers and channel video counts with no YouTube API key or quota. $0.30/1K videos, $2/1K channels.",
   "page": "https://gouda-studios-agent-tools.vercel.app/tools/youtube-video-channel-scraper/",
   "pricing": {
     "model": "pay-per-event",

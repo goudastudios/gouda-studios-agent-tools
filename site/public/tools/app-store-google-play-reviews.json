@@ -1,7 +1,7 @@
 {
   "slug": "app-store-google-play-reviews",
-  "name": "App Store and Google Play Reviews",
-  "title": "App Store & Google Play Reviews Scraper",
+  "name": "App Store and Google Play Reviews Scraper",
+  "title": "App Store Reviews Scraper + Google Play Reviews",
   "actor": "gouda_studios/app-store-google-play-reviews",
   "apify": "https://apify.com/gouda_studios/app-store-google-play-reviews",
   "cat": "App reviews",
@@ -128,7 +128,7 @@
       "description": "Country"
     }
   ],
-  "description": "Scrape app reviews from the Apple App Store and Google Play in one run. Give an app name, URL, ID or package and get ratings, review text, dates, versions and developer replies from both stores in one clean JSON schema. No login, no proxy.",
+  "description": "App Store reviews scraper plus Google Play reviews: give an app name, URL, ID or package and get ratings, review text, dates, versions and developer replies from both stores in one clean JSON schema. No login, no proxy.",
   "page": "https://gouda-studios-agent-tools.vercel.app/tools/app-store-google-play-reviews/",
   "pricing": {
     "model": "pay-per-event",

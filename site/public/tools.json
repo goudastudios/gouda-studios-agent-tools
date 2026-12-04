@@ -171,8 +171,8 @@
     },
     {
       "slug": "website-contact-extractor",
-      "name": "Website Contact Extractor",
-      "description": "Extract emails, phone numbers, social media links and addresses from any list of websites. One clean deduplicated row per site, Cloudflare-protected emails decoded, phones validated, MX checked. Pay only for sites where an email or phone is found.",
+      "name": "Contact Details Scraper",
+      "description": "Contact details scraper and email extractor for lead gen. Give it any list of websites and get emails, phones, LinkedIn, Facebook, Instagram, X and TikTok links and addresses, one deduplicated row per site. Pay only for sites where contacts are found.",
       "actor": "gouda_studios/website-contact-extractor",
       "apify": "https://apify.com/gouda_studios/website-contact-extractor",
       "page": "https://gouda-studios-agent-tools.vercel.app/tools/website-contact-extractor/",
@@ -212,8 +212,8 @@
     },
     {
       "slug": "youtube-transcript-extractor",
-      "name": "YouTube Transcript Extractor",
-      "description": "Get the transcript of any YouTube video or Short as clean text, timestamped text, segments and SRT. Bulk URLs, any language, auto-translate. Pay only for transcripts you get; failed videos are free.",
+      "name": "YouTube Transcript Scraper",
+      "description": "YouTube transcript scraper: get the transcript of any YouTube video or Short as clean text, timestamped text, segments and SRT subtitles. Bulk URLs, any language, auto-translate. Pay only for transcripts you get.",
       "actor": "gouda_studios/youtube-transcript-extractor",
       "apify": "https://apify.com/gouda_studios/youtube-transcript-extractor",
       "page": "https://gouda-studios-agent-tools.vercel.app/tools/youtube-transcript-extractor/",
@@ -254,7 +254,7 @@
     {
       "slug": "google-trends-explorer",
       "name": "Google Trends Scraper",
-      "description": "Google Trends Scraper & API: interest over time, interest by region, top and rising related queries and topics, keyword comparison (up to 5) and trending searches, for any country, time range, category or YouTube/News/Shopping search. Fast, reliable, $4 per 1,000 keywords; failed terms are free.",
+      "description": "Google Trends scraper and unofficial Google Trends API: interest over time, interest by region, top and rising related queries, keyword comparison (up to 5) and trending searches, for any country, time range or category. $4 per 1,000 keywords; failed terms are free.",
       "actor": "gouda_studios/google-trends-scraper",
       "apify": "https://apify.com/gouda_studios/google-trends-scraper",
       "page": "https://gouda-studios-agent-tools.vercel.app/tools/google-trends-explorer/",
@@ -381,8 +381,8 @@
     },
     {
       "slug": "app-store-google-play-reviews",
-      "name": "App Store and Google Play Reviews",
-      "description": "Scrape app reviews from the Apple App Store and Google Play in one run. Give an app name, URL, ID or package and get ratings, review text, dates, versions and developer replies from both stores in one clean JSON schema. No login, no proxy.",
+      "name": "App Store and Google Play Reviews Scraper",
+      "description": "App Store reviews scraper plus Google Play reviews: give an app name, URL, ID or package and get ratings, review text, dates, versions and developer replies from both stores in one clean JSON schema. No login, no proxy.",
       "actor": "gouda_studios/app-store-google-play-reviews",
       "apify": "https://apify.com/gouda_studios/app-store-google-play-reviews",
       "page": "https://gouda-studios-agent-tools.vercel.app/tools/app-store-google-play-reviews/",
@@ -734,8 +734,8 @@
     },
     {
       "slug": "youtube-video-channel-scraper",
-      "name": "YouTube Video, Channel, Search and Comments Scraper",
-      "description": "YouTube data in one actor: video details, channel videos, shorts, keyword search, channel search by keyword, playlists and comments. Views, likes, publish date, tags, subscribers, channel video counts. $0.30/1K videos, $2/1K channels. No API key, no proxy.",
+      "name": "YouTube Scraper: Videos, Channels, Search and Comments",
+      "description": "YouTube scraper for videos, channels, Shorts, search results, playlists and comments. Get views, likes, publish date, tags, subscribers and channel video counts with no YouTube API key or quota. $0.30/1K videos, $2/1K channels.",
       "actor": "gouda_studios/youtube-video-channel-scraper",
       "apify": "https://apify.com/gouda_studios/youtube-video-channel-scraper",
       "page": "https://gouda-studios-agent-tools.vercel.app/tools/youtube-video-channel-scraper/",

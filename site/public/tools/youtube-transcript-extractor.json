@@ -1,7 +1,7 @@
 {
   "slug": "youtube-transcript-extractor",
-  "name": "YouTube Transcript Extractor",
-  "title": "YouTube Transcript Extractor: Captions, Subtitles, SRT",
+  "name": "YouTube Transcript Scraper",
+  "title": "YouTube Transcript Scraper: Captions, Subtitles & SRT",
   "actor": "gouda_studios/youtube-transcript-extractor",
   "apify": "https://apify.com/gouda_studios/youtube-transcript-extractor",
   "cat": "Video / AI",
@@ -177,7 +177,7 @@
       "description": "Why the video failed (not charged)"
     }
   ],
-  "description": "Get the transcript of any YouTube video or Short as clean text, timestamped text, segments and SRT. Bulk URLs, any language, auto-translate. Pay only for transcripts you get; failed videos are free.",
+  "description": "YouTube transcript scraper: get the transcript of any YouTube video or Short as clean text, timestamped text, segments and SRT subtitles. Bulk URLs, any language, auto-translate. Pay only for transcripts you get.",
   "page": "https://gouda-studios-agent-tools.vercel.app/tools/youtube-transcript-extractor/",
   "pricing": {
     "model": "pay-per-event",

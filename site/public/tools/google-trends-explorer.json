@@ -1,7 +1,7 @@
 {
   "slug": "google-trends-explorer",
   "name": "Google Trends Scraper",
-  "title": "Google Trends Scraper",
+  "title": "Google Trends Scraper & API: Interest, Rising Queries, Regions",
   "actor": "gouda_studios/google-trends-scraper",
   "apify": "https://apify.com/gouda_studios/google-trends-scraper",
   "cat": "SEO and market research",
@@ -228,7 +228,7 @@
       "description": "Open in Google Trends"
     }
   ],
-  "description": "Google Trends Scraper & API: interest over time, interest by region, top and rising related queries and topics, keyword comparison (up to 5) and trending searches, for any country, time range, category or YouTube/News/Shopping search. Fast, reliable, $4 per 1,000 keywords; failed terms are free.",
+  "description": "Google Trends scraper and unofficial Google Trends API: interest over time, interest by region, top and rising related queries, keyword comparison (up to 5) and trending searches, for any country, time range or category. $4 per 1,000 keywords; failed terms are free.",
   "page": "https://gouda-studios-agent-tools.vercel.app/tools/google-trends-explorer/",
   "pricing": {
     "model": "pay-per-event",
