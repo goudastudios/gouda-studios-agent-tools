@@ -189,4 +189,4 @@ open(OUT+'/.well-known/glama.json','w').write('{\n  "$schema": "https://glama.ai
 # aiagentslisting verification (no trailing newline)
 open(OUT+'/.well-known/aiagentslisting-verify.txt','w').write('190d96e100c67cadba422e4ee564f233')
 # Official MCP Registry HTTP domain auth (public key only)
-open(OUT+'/.well-known/mcp-registry-auth','w').write('v=MCPv1; k=ed25519; p=O7427JLRcAZO71ZbpFrH++cSn89hzv1h3OBZki8HyTI=')
+open(OUT+'/.well-known/mcp-registry-auth','w').write('v=MCPv1; k=ed25519; p=Ps+MQeWEGjtzim4N65a4C8ItLC17covK/bODc6w4h3Y=')
