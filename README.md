@@ -71,7 +71,7 @@ Add the hosted Apify MCP server to any MCP client (Claude, Cursor, Cline, and ot
 
 Add this to Cline's MCP settings (cline_mcp_settings.json). It is a remote Streamable HTTP server, so there is nothing to install. tools/list works without a key; running a tool needs an Apify API token (free Apify account, pay per result):
 
-\`\`\`json
+```json
 {
   "mcpServers": {
     "gouda-studios-agent-tools": {
@@ -81,7 +81,7 @@ Add this to Cline's MCP settings (cline_mcp_settings.json). It is a remote Strea
     }
   }
 }
-\`\`\`
+```
 
 Step-by-step install notes for AI agents: [llms-install.md](llms-install.md).
 

@@ -5,7 +5,7 @@ This is a remote MCP server (Streamable HTTP). Nothing to clone, build or run lo
 1. Ask the user for an Apify API token (https://console.apify.com/settings/integrations). A free Apify account works; each tool is billed per result through Apify.
 2. Add this entry to the MCP settings file (for Cline: cline_mcp_settings.json):
 
-\`\`\`json
+```json
 {
   "mcpServers": {
     "gouda-studios-agent-tools": {
@@ -15,7 +15,7 @@ This is a remote MCP server (Streamable HTTP). Nothing to clone, build or run lo
     }
   }
 }
-\`\`\`
+```
 
 3. Replace <APIFY_TOKEN> with the user's token and reload MCP servers.
 4. Check: tools/list returns the Gouda Studios tools (SAM.gov, SEC EDGAR, USAspending, GLEIF, contact details, YouTube, YouTube transcripts, Google Trends, Google Hotels, app reviews, ATS jobs, Telegram, Spotify and more). Tool inputs are documented at https://gouda-studios-agent-tools.vercel.app/tools.json.
